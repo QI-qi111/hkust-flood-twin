@@ -1,0 +1,280 @@
+# translations.py — 中英双语界面文案。数据值(CSV/Risk_Level 等)保持英文规范值,仅显示层翻译。
+T = {
+    "page_title": {"en": "Campus Flood Twin | HKUST", "zh": "校园洪水孪生 | 港科大"},
+    "eyebrow_sidebar": {"en": "HKUST · DIGITAL TWIN", "zh": "港科大 · 数字孪生"},
+    "scenario_controls": {"en": "Scenario Controls", "zh": "情景控制"},
+    "scenario_caption": {"en": "Compare rainfall, drainage, and entrance protection.",
+                         "zh": "对比降雨、排水与入口防护的不同组合。"},
+    "presets_caption": {"en": "Presets (mm/h) · A 50 · B 70 · C 150 · D 134 (reference)",
+                        "zh": "预设 (mm/h) · A 50 · B 70 · C 150 · D 134 (参考)"},
+    "baseline": {"en": "Baseline", "zh": "基线"},
+    "intervention": {"en": "Intervention", "zh": "干预"},
+    "rainfall_mm_h": {"en": "rainfall (mm/h)", "zh": "降雨强度 (mm/h)"},
+    "baseline_drainage": {"en": "Baseline drainage availability (%)", "zh": "基线排水可用率 (%)"},
+    "intervention_drainage": {"en": "Intervention drainage availability (%)", "zh": "干预排水可用率 (%)"},
+    "barrier_mm": {"en": "Flood barrier height (mm)", "zh": "挡水板高度 (mm)"},
+    "runoff_c": {"en": "Runoff coefficient C", "zh": "径流系数 C"},
+    "approach_surface": {"en": "Approach surface", "zh": "门前地面类型"},
+    "model_caption": {"en": "Model", "zh": "模型"},
+    "no_selection": {"en": "Select a building and floor with exterior entrances.",
+                     "zh": "请选择有外部门的楼栋和楼层。"},
+    "hero_kicker": {"en": "CAMPUS RESILIENCE · HKUST", "zh": "校园韧性 · 港科大"},
+    "hero_title": {"en": "Flood Scenario Explorer", "zh": "洪水情景探索器"},
+    "hero_sub": {"en": "Screen entrance flood risk under extreme rainfall.",
+                 "zh": "极端降雨情景下，筛查各入口的洪水风险。"},
+    "demo_badge": {"en": "DEMO ESTIMATES / NOT AN ENGINEERING FORECAST",
+                   "zh": "演示估算 / 非工程预报"},
+    "kpi_entrances": {"en": "EXTERIOR ENTRANCES", "zh": "外部门数量"},
+    "kpi_classified": {"en": "{n} classified · {m} undetermined", "zh": "{n} 已评估 · {m} 待确定"},
+    "kpi_base_high": {"en": "BASELINE HIGH RISK", "zh": "基线高风险"},
+    "kpi_inter_high": {"en": "INTERVENTION HIGH RISK", "zh": "干预高风险"},
+    "kpi_change": {"en": "CHANGE IN HIGH RISK", "zh": "高风险变化"},
+    "kpi_change_note": {"en": "Intervention count minus baseline count", "zh": "干预数量减去基线数量"},
+    "kpi_inlet": {"en": "{rain} mm/h · inlet {drain:.0%} open", "zh": "{rain} mm/h · 排水口开 {drain:.0%}"},
+    "tab_overview": {"en": "Risk Overview", "zh": "风险总览"},
+    "tab_map": {"en": "Campus Map", "zh": "校园地图"},
+    "tab_bim": {"en": "BIM Model", "zh": "BIM 模型"},
+    "tab_assets": {"en": "Entrance Assets", "zh": "入口资产表"},
+    "tab_model": {"en": "Data & Model", "zh": "数据与模型"},
+    "depth_screening": {"en": "Entrance depth screening", "zh": "入口积水深度筛查"},
+    "depth_caption": {"en": "Bars show intervention water depth. Color indicates risk or missing threshold data.",
+                      "zh": "条形图显示干预情景的积水深度，颜色表示风险等级。"},
+    "depth_axis": {"en": "Screening depth (m)", "zh": "筛查水深 (m)"},
+    "risk_axis": {"en": "Risk", "zh": "风险"},
+    "catchment_axis": {"en": "Catchment (m²)", "zh": "汇水面积 (m²)"},
+    "freeboard_axis": {"en": "Freeboard (m)", "zh": "富余量 (m)"},
+    "base_vs_inter": {"en": "Baseline vs. intervention", "zh": "基线 vs 干预"},
+    "base_vs_inter_caption": {"en": "Barrier height changes protection height; the depth plot compares the rainfall and drainage response.",
+                              "zh": "挡水板改变防护高度；散点图对比基线/干预的积水深度。"},
+    "baseline_depth": {"en": "Baseline depth (m)", "zh": "基线水深 (m)"},
+    "intervention_depth": {"en": "Intervention depth (m)", "zh": "干预水深 (m)"},
+    "lowest_freeboard": {"en": "Lowest intervention freeboard", "zh": "干预下富余量最小的门"},
+    "freeboard_needed": {"en": "An entrance threshold measurement is needed to rank protection.",
+                         "zh": "需要门槛实测值才能排序防护余量。"},
+    "exceedance_axis": {"en": "Exceedance (m)", "zh": "越槛深度 (m)"},
+    "map_subheader": {"en": "Campus map sandbox", "zh": "校园地图沙盘"},
+    "basemap": {"en": "Basemap", "zh": "底图"},
+    "basemap_help": {"en": "Choose OpenStreetMap if the CARTO basemap is unavailable.",
+                     "zh": "CARTO 底图加载不出来时，请切换到 OpenStreetMap。"},
+    "layer_buildings": {"en": "Building Flow_max", "zh": "建筑汇流最大值"},
+    "layer_slope": {"en": "Terrain slope (%)", "zh": "地形坡度 (%)"},
+    "layer_entrances": {"en": "Entrance points", "zh": "入口点"},
+    "map_pick_caption": {"en": "Select an entrance to inspect its intervention risk and supporting data.",
+                         "zh": "点击入口查看干预风险与支撑数据。"},
+    "map_no_coords": {"en": "This selection has no usable door coordinates.", "zh": "当前选择没有可用的门坐标。"},
+    "map_building_error": {"en": "Building outlines and rankings are unavailable: {err}",
+                           "zh": "建筑轮廓与排名不可用：{err}"},
+    "map_slope_error": {"en": "Terrain slope layer is unavailable: {err}", "zh": "地形坡度图层不可用：{err}"},
+    "map_popup_threshold": {"en": "Threshold {threshold} · Door width {width}", "zh": "门槛 {threshold} · 门宽 {width}"},
+    "entrance_details": {"en": "Entrance details", "zh": "入口详情"},
+    "assets_left": {"en": "Entrance section comparison", "zh": "单个入口前后对比"},
+    "assets_entrance": {"en": "Entrance", "zh": "入口"},
+    "assets_register": {"en": "Entrance asset register", "zh": "入口资产台账"},
+    "assets_caption": {"en": "Main columns show the intervention. Scroll for baseline results and changes.",
+                       "zh": "主列显示干预情景，向右滚动可见基线结果与变化量。"},
+    "assets_threshold_caption": {"en": "Threshold Δz: {dz} m · {status}", "zh": "门槛 Δz：{dz} m · {status}"},
+    "assets_catchment_caption": {"en": "Catchment area {a:.2f} m² · {src}", "zh": "汇水面积 {a:.2f} m² · {src}"},
+    "assets_freeboard_caption": {"en": "Freeboard: {before} m → {after} m", "zh": "富余量：{before} m → {after} m"},
+    "export_csv": {"en": "Export baseline and intervention CSV", "zh": "导出基线/干预 CSV"},
+    "model_located": {"en": "Located entrances", "zh": "已定位入口"},
+    "model_catchment_ok": {"en": "Valid catchment samples", "zh": "有效汇水采样"},
+    "model_catchment_help": {"en": "{n} entrances use the 200 m² fallback.", "zh": "{n} 个入口使用 200 m² 回退值。"},
+    "model_thresholds": {"en": "Thresholds available", "zh": "已测门槛数"},
+    "assumed_expander": {"en": "Assumed thresholds · {n} entrances (not field-checked)",
+                         "zh": "假设门槛清单 · {n} 个入口（未经现场核验）"},
+    "bim_subheader": {"en": "BIM model viewer", "zh": "BIM 模型展示"},
+    "bim_caption": {"en": "Geometry exported from the Revit models (local coordinates, m). Door colors show the current intervention risk.",
+                    "zh": "几何来自 Revit 模型导出（模型内坐标，米）。门点颜色 = 当前干预情景的风险等级。"},
+    "bim_ug4": {"en": "UG4 model", "zh": "UG4 模型"},
+    "bim_ug89": {"en": "UG8-9 model", "zh": "UG8-9 模型"},
+    "bim_walls": {"en": "walls", "zh": "墙体"},
+    "bim_doors": {"en": "exterior doors", "zh": "外部门"},
+    "bim_note": {"en": "GIS stays the primary display; this page keeps BIM as an entrance attribute table plus a local 3D wireframe (Revit-exported geometry, local coordinates).",
+                 "zh": "以 GIS 展示为主；此页将 BIM 降级为入口属性表与局部三维线框（Revit 导出几何，模型内坐标）。"},
+    "bim_model_pick": {"en": "Model", "zh": "选择模型"},
+    "bim_3d_title": {"en": "Local 3D view", "zh": "局部三维视图"},
+    "bim_table_title": {"en": "Entrance attribute table (BIM)", "zh": "入口属性表（BIM）"},
+    "bim_col_id": {"en": "Door ID", "zh": "门编号"},
+    "bim_col_type": {"en": "Family type", "zh": "门类型"},
+    "bim_col_width": {"en": "Width (m)", "zh": "门宽 (m)"},
+    "bim_col_height": {"en": "Height (m)", "zh": "门高 (m)"},
+    "bim_col_level_elev": {"en": "Level elev. (m)", "zh": "楼层标高 (m)"},
+    "bim_col_sill": {"en": "Sill (m)", "zh": "底高度 (m)"},
+    "bim_col_thr_elev": {"en": "Threshold elev. (m)", "zh": "门槛标高 (m)"},
+    "bim_col_dz": {"en": "Δz (m)", "zh": "门槛高差 Δz (m)"},
+    "bim_col_loc": {"en": "Location note", "zh": "位置备注"},
+    "chip_drain": {"en": "drain", "zh": "排水"},
+    "chip_barrier": {"en": "barrier", "zh": "挡板"},
+    "pill_doors": {"en": "doors", "zh": "扇门"},
+    "data_updated": {"en": "Data updated", "zh": "数据更新"},
+    "screening_tag": {"en": "SCREENING · V1.0", "zh": "筛查模型 · V1.0"},
+    "login_kicker": {"en": "HKUST · DIGITAL TWIN · ACCESS", "zh": "港科大 · 数字孪生 · 访问入口"},
+    "login_title": {"en": "Sign in", "zh": "登录"},
+    "login_sub": {"en": "Enter your team credentials to open the Flood Scenario Explorer.",
+                  "zh": "输入团队账号密码，进入洪水情景探索器。"},
+    "login_user": {"en": "Username", "zh": "账号"},
+    "login_password": {"en": "Password", "zh": "密码"},
+    "login_button": {"en": "Sign in", "zh": "登录"},
+    "login_error": {"en": "Incorrect username or password.", "zh": "账号或密码错误。"},
+    "login_unconfigured": {"en": "Login credentials are not configured for this deployment (set them in .streamlit/secrets.toml or the cloud Secrets panel).",
+                           "zh": "此部署尚未配置登录凭据（请在 .streamlit/secrets.toml 或云端 Secrets 面板中设置）。"},
+    "login_footer": {"en": "Course project · DISC5103 · entrance flood screening",
+                     "zh": "课程项目 · DISC5103 · 入口洪水筛查"},
+    "surface_paved": {"en": "Paved walkway", "zh": "铺装步道"},
+    "surface_drain": {"en": "Concrete drain", "zh": "混凝土排水沟"},
+    "surface_rough": {"en": "Rough natural path", "zh": "粗糙自然路径"},
+    "unavailable": {"en": "Unavailable", "zh": "不可用"},
+    "campus_wide": {"en": "campus-wide", "zh": "全校排名"},
+    "risk_low": {"en": "Low", "zh": "低风险"},
+    "risk_medium": {"en": "Medium", "zh": "中风险"},
+    "risk_high": {"en": "High", "zh": "高风险"},
+    "risk_undetermined": {"en": "Undetermined", "zh": "待确定"},
+    "drain_normal": {"en": "Normal", "zh": "正常"},
+    "drain_maintenance": {"en": "Maintenance", "zh": "需维护"},
+    "drain_blocked": {"en": "Blocked", "zh": "堵塞"},
+    "thr_measured": {"en": "Field measured", "zh": "现场实测"},
+    "thr_assumed": {"en": "Assumed (member master)", "zh": "假设值（组员表）"},
+    "thr_pending": {"en": "Pending measurement", "zh": "待实测"},
+    "detail_building": {"en": "Building", "zh": "楼栋"},
+    "detail_floor": {"en": "Floor", "zh": "楼层"},
+    "detail_threshold": {"en": "Threshold above exterior ground", "zh": "门槛高出室外地面"},
+    "detail_width": {"en": "Door width", "zh": "门宽"},
+    "detail_thr_status": {"en": "Threshold data", "zh": "门槛数据"},
+    "detail_catchment": {"en": "Upstream catchment", "zh": "上游汇水面积"},
+    "detail_slope": {"en": "Entrance slope", "zh": "门前坡度"},
+    "detail_flow": {"en": "Building Flow_max rank", "zh": "建筑汇流排名"},
+    "detail_drainage": {"en": "Drainage status", "zh": "排水状态"},
+    "detail_risk": {"en": "Entrance risk", "zh": "入口风险"},
+    "legend_entrance_risk": {"en": "Entrance risk", "zh": "入口风险"},
+    "legend_building_flow": {"en": "Building log₁₀(Flow_max)", "zh": "建筑 log₁₀(汇流最大值)"},
+    "legend_slope": {"en": "Terrain slope", "zh": "地形坡度"},
+    "flow_lowest": {"en": "Lowest", "zh": "最低"},
+    "flow_lower": {"en": "Lower", "zh": "较低"},
+    "flow_moderate": {"en": "Moderate", "zh": "中等"},
+    "flow_higher": {"en": "Higher", "zh": "较高"},
+    "flow_highest": {"en": "Highest", "zh": "最高"},
+    "rain_names": {
+        "A": {"en": "Red rain threshold", "zh": "红雨阈值"},
+        "B": {"en": "Black rain threshold", "zh": "黑雨阈值"},
+        "C": {"en": "Stress test", "zh": "压力测试"},
+        "D": {"en": "50-year rural drain reference", "zh": "乡郊排水 50 年一遇参考"},
+    },
+    "tooltip_text": {"en": "{id} · {building} · {level}\nThreshold: {threshold}\nDoor width: {width}\nRisk: {risk}\nThreshold data: {status}",
+                     "zh": "{id} · {building} · {level}\n门槛：{threshold}\n门宽：{width}\n风险：{risk}\n门槛数据：{status}"},
+    "profile_depth_name": {"en": "Screening water depth", "zh": "筛查积水深度"},
+    "profile_protection_name": {"en": "Effective protection height", "zh": "有效防护高度"},
+    "profile_y_title": {"en": "Height from exterior ground (m)", "zh": "距室外地面高度 (m)"},
+    "model_sources": {
+        "en": """#### Data sources and map interpretation
+
+- **Entrances and field measurements.** `UG_doors_master_filled.xlsx` supplies exterior door IDs, hall and floor,
+  HK1980 Grid coordinates (EPSG:2326), widths and threshold heights above the exterior ground.
+- **Terrain and drainage.** The project DTM derivatives `07_Catchment_Area_A_m2.tif` and
+  `03_Slope_Percent.tif` supply door samples. Catchment area uses the team's A_max convention
+  (maximum cell) and slope uses S_mean (mean cell) within a 2 m circle around each door,
+  matching the member pinning tool. Slope is divided by 100 for the model. The map uses a
+  resampled slope preview in percentage bands.
+- **Buildings.** The OSM-derived `分区统计（水量排名）.gpkg` supplies building footprints and flow accumulation
+  maxima. Building colors use five equal intervals on `log10(Flow_max)`. The percentile is the share of
+  campus-layer buildings with a valid positive value at or below the building's `Flow_max`. UG4, UG8
+  and UG9 are linked by their hall names. Door risk is computed separately from local water depth and threshold height.
+- **Map coordinates.** Door points and footprints are converted to WGS84 (EPSG:4326) for display.""",
+        "zh": """#### 数据来源与地图说明
+
+- **入口与实测数据。** `UG_doors_master_filled.xlsx` 提供外部门编号、楼栋与楼层、
+  HK1980 格网坐标（EPSG:2326）、门宽以及门槛高出室外地面的高度。
+- **地形与排水。** 项目 DTM 衍生产品 `07_Catchment_Area_A_m2.tif` 与
+  `03_Slope_Percent.tif` 提供门点采样。汇水面积采用组内 A_max 口径（2 m 圆内最大值）、
+  坡度采用 S_mean 口径（2 m 圆内平均值），与组员打点工具一致。坡度除以 100 后进入模型；
+  地图使用重采样的百分比坡度预览。
+- **建筑。** OSM 来源的 `分区统计（水量排名）.gpkg` 提供建筑轮廓与汇流累积最大值。
+  建筑着色按 `log10(Flow_max)` 五等分。百分位 = 全校图层中有效正值不超过该建筑 `Flow_max` 的建筑占比。
+  UG4、UG8、UG9 按楼名关联。门风险由局部水深与门槛高度单独计算。
+- **地图坐标。** 门点与建筑轮廓均转为 WGS84（EPSG:4326）后显示。""",
+    },
+    "model_refs": {
+        "en": """#### Engineering references and scenario settings
+
+- The rational method and Manning uniform-flow equation follow sections 7.5.2 and 8.3.1 of the
+  drainage manual. The team selects `C_eff = 0.90` for the paved baseline, a sensitivity range of 0.80–0.95,
+  and an upper-bound comparison of 1.00. The team's surface settings for Manning `n` are paved walkway
+  0.013, concrete drain 0.015 and rough natural path 0.030.
+  [DSD Stormwater Drainage Manual, fifth edition](https://www.dsd.gov.hk/EN/Files/Technical_Manual/technical_manuals/Stormwater_Drainage_Manual_Eurocodes.pdf)
+- A and B use 50 and 70 mm/h, the rainfall criteria associated with the red and black rainstorm signals.
+  The team uses 150 mm/h for C as a stress test. A, B and C use one hour in the scenario metadata.
+  [Hong Kong Observatory Rainstorm Warning System](https://www.hko.gov.hk/en/wservice/warning/rainstor.htm)
+- D uses 134 mm/h as a reference for the 50-year design standard for main rural drainage channels.
+  [17 July 2024 Legislative Council reply on rural flood prevention](https://www.info.gov.hk/gia/general/202407/17/P2024071700571p.htm)""",
+        "zh": """#### 工程依据与情景设定
+
+- 推理公式与曼宁均匀流公式依据排水手册第 7.5.2 与 8.3.1 节。组内设定：铺装基线 `C_eff = 0.90`，
+  敏感性范围 0.80–0.95，上界对照 1.00。曼宁 `n` 的组内取值：铺装步道 0.013、混凝土排水沟 0.015、
+  粗糙自然路径 0.030。
+  [DSD 雨水排放手册（第五版）](https://www.dsd.gov.hk/EN/Files/Technical_Manual/technical_manuals/Stormwater_Drainage_Manual_Eurocodes.pdf)
+- A、B 分别取 50 与 70 mm/h，对应红色/黑色暴雨警告信号的降雨标准；组内以 150 mm/h 作为 C 压力测试；
+  A、B、C 的情景历时均为 1 小时。
+  [香港天文台暴雨警告系统](https://www.hko.gov.hk/en/wservice/warning/rainstor.htm)
+- D 取 134 mm/h，对应主要乡郊排水道 50 年一遇设计标准。
+  [2024 年 7 月 17 日立法会乡郊防洪书面答复](https://www.info.gov.hk/gia/general/202407/17/P2024071700571p.htm)""",
+    },
+    "model_formulas": {
+        "en": """#### Model formulas
+
+- **Peak runoff.** `Qp = C_eff × i × A / 3,600,000` in m³/s, with rain intensity `i` in mm/h and area
+  `A` in m². The model supports `C_eff = Σ(C_i × A_i) / ΣA_i` when subarea data are available.
+- **Drainage.** `Qd_eff = φ_open × Qd_cap` and `Qnet = max(0, Qp − Qd_eff)`. The scenario's open ratio sets
+  the drainage status (Normal at ≥0.75, Maintenance at 0.40 to <0.75, Blocked at <0.40).
+- **Water depth.** `R = w × h / (w + 2h)`, `V = R^(2/3) × √S / n` and `Qnet = V × w × h`. The solver
+  uses five fixed-point iterations from 0.01 m and records depths below 0.001 m as zero.
+- **Risk.** `Hs = Δz + barrier height` and `Freeboard = Hs − h`. Low requires `h < 0.80 × Hs` and
+  freeboard ≥0.10 m. Medium covers the other cases below `Hs`. High means `h ≥ Hs`.
+  Missing depth or protection yields Undetermined. These doors are excluded from exceedance counts.""",
+        "zh": """#### 模型公式
+
+- **峰值径流。** `Qp = C_eff × i × A / 3,600,000`（m³/s），雨强 `i` 单位 mm/h、面积 `A` 单位 m²。
+  有子区数据时支持 `C_eff = Σ(C_i × A_i) / ΣA_i` 面积加权。
+- **排水。** `Qd_eff = φ_open × Qd_cap`，`Qnet = max(0, Qp − Qd_eff)`。排水状态按开口率划分：
+  ≥0.75 正常、0.40–<0.75 需维护、<0.40 堵塞。
+- **水深。** `R = w × h / (w + 2h)`，`V = R^(2/3) × √S / n`，`Qnet = V × w × h`。求解器从 0.01 m
+  起做 5 次不动点迭代，低于 0.001 m 记为零。
+- **风险。** `Hs = Δz + 挡板高度`，`Freeboard = Hs − h`。Low 要求 `h < 0.80 × Hs` 且富余量 ≥0.10 m；
+  Medium 为低于 `Hs` 的其余情况；High 表示 `h ≥ Hs`。缺水深或缺防护高度判 Undetermined，且不参与越槛计数。""",
+    },
+    "model_limits": {
+        "en": """#### Assumptions and known limits
+
+- **Uncalibrated drainage capacity.** With no field-rated inlet capacity, a clean inlet is assumed to
+  remove peak runoff at 50 mm/h and `C_eff = 0.90`. The assumption is
+  `Qd_cap = 0.90 × 50 × A / 3,600,000` m³/s. Use `Qd_cap_field_m3_s` to supply a field-rated replacement.
+- **Sample fallbacks.** A_max catchment values ≤0 (or missing) use 200 m². Missing or invalid
+  slope (≤0 or >1 m/m) uses 0.05 m/m. Missing or nonpositive door width uses 0.90 m.
+- **Flow and barrier idealizations.** The approach is a steady, one-dimensional rectangular section.
+  CFD, local flow paths and drainage networks are outside this screening model. Barrier height is the
+  vertical height above the bottom of its slot.
+- **Footprint alignment.** Allow for an approximate 1–3 m OSM footprint offset as a project working
+  assumption. Some registered door points lie farther from their named footprints. Hall identity
+  comes from the door register and the GIS building name.
+- **Threshold coverage.** Δz comes from the team's per-door field table
+  (`UG外门门槛高差_逐门表`, tape spot-checked): 39 of 53 entrances are measured. The 14
+  elevated-walkway doors use assumed values from the member master and are marked
+  "Assumed · not field-checked".""",
+        "zh": """#### 假设与已知限制
+
+- **排水能力未标定。** 缺少现场标定的入水口能力时，假设干净入水口在 50 mm/h 与 `C_eff = 0.90` 下
+  恰好排走自身汇水的峰值径流：`Qd_cap = 0.90 × 50 × A / 3,600,000` m³/s。
+  可用 `Qd_cap_field_m3_s` 字段替换为现场标定值。
+- **采样回退。** A_max 汇水面积 ≤0（或缺失）时用 200 m²；坡度缺失或无效（≤0 或 >1 m/m）用 0.05 m/m；
+  门宽缺失或非正用 0.90 m。
+- **水流与挡板理想化。** 模型为一维恒定均匀流的矩形断面筛查。CFD、局部流路与排水管网不在此筛查范围。
+  挡板高度按卡槽底面以上的竖直高度计。
+- **轮廓对齐。** 项目工作假设允许约 1–3 m 的 OSM 轮廓偏移；部分门点离其命名轮廓较远。
+  楼栋身份以门表与 GIS 建筑名关联。
+- **门槛覆盖。** Δz 来自组内逐门实测表（`UG外门门槛高差_逐门表`，卷尺抽测验证）：53 个入口中 39 个已实测。
+  14 扇架空连廊门采用组员 master 的假设值，并标注"假设 · 未经现场核验"。""",
+    },
+}
+
+
+def tr(lang, key):
+    entry = T[key]
+    return entry[lang] if isinstance(entry, dict) and lang in entry else entry

@@ -1,0 +1,35 @@
+# 本地环境与备份
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+data/*.zip
+data/revit/
+data/revit.zip
+data/UG_doors_master_filled.backup_*.xlsx
+data/UG_doors_master_filled.backup_*.xlsx
+data/门 组员版/
+data/*.qgz
+data/georef_check.*
+data/*_transform.npy
+data/*envelope.npy
+data/doors_*_2326.csv
+data/topo_*.csv
+data/Home.dyn
+data/doors_export_dynamo.py
+data/*.txt
+
+# 大数据与面板用不到的文件(只上传 03/07 两个栅格 + 分区统计 gpkg)
+# 本地维护脚本(内含本机/微信路径,不进仓库)
+apply_member_pins.py
+apply_field_dz.py
+apply_assumed_dz.py
+
+data/DTM_2020_TIFF.zip
+data/DTM_2020_TIFF/DTM_2020_TIFF/0[12456]*.tif*
+data/DTM_2020_TIFF/DTM_2020_TIFF/1*.tif*
+data/DTM_2020_TIFF/DTM_2020_TIFF/HKUST_Building*
+data/DTM_2020_TIFF/DTM_2020_TIFF/b1000*
+data/DTM_2020_TIFF/DTM_2020_TIFF/*.qmd
+data/DTM_2020_TIFF/DTM_2020_TIFF/*.tfw
+data/DTM_2020_TIFF/DTM_2020_TIFF/*.aux.xml
