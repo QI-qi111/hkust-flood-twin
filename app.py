@@ -40,76 +40,46 @@ def t(key):
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
-.stApp{background:#f2f4f3;color:#142522;font-family:'DM Sans',sans-serif}
-[data-testid="stHeader"]{background:transparent}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+.stApp{background:#f3f5f4;color:#142522;font-family:'DM Sans',sans-serif}
+[data-testid="stSidebar"]{background:#132522;color:#f2f5f2;border-right:1px solid #263c36}
+[data-testid="stSidebar"] *{color:#edf4ef}
+[data-testid="stSidebar"] .stButton button{background:#203a32;border-color:#47685d}
+[data-testid="stSidebar"] .stButton button:hover{background:#2a4c40;border-color:#8fb5a3}
 .block-container{padding-top:3.6rem;max-width:1500px}
-
-/* ---- 侧边栏 ---- */
-[data-testid="stSidebar"]{background:linear-gradient(178deg,#0e201a 0%,#132a23 55%,#162e27 100%);border-right:1px solid #24413a}
-[data-testid="stSidebar"] *{color:#e8f0ec}
-[data-testid="stSidebar"] .stCaption, [data-testid="stSidebar"] p{color:#93ac9f}
-[data-testid="stSidebar"] hr{border-color:#2a463e}
-[data-testid="stSidebar"] .stButton button{background:#1b3a30;border:1px solid #2c5243;border-radius:10px;font-weight:600;font-size:.82rem;padding:.35rem .4rem;transition:all .15s ease}
-[data-testid="stSidebar"] .stButton button:hover{background:#2a4c40;border-color:#8fb5a3;transform:translateY(-1px)}
-[data-testid="stSidebar"] .stButton button:active{transform:translateY(0)}
-[data-testid="stSlider"] [role="slider"]{background:#7fc4ab;border:2px solid #e8f0ec;box-shadow:0 1px 6px rgba(0,0,0,.45)}
-[data-testid="stSlider"] [role="slider"]:hover{background:#9ad8c0}
-[data-testid="stSlider"] div[data-baseweb="slider"] > div > div{background:#3a5a4e}
-[data-testid="stSelectbox"] [data-baseweb="select"] > div{background:#1b3a30;border-color:#2c5243;border-radius:10px}
-[data-testid="stRadio"] label p{color:#e8f0ec}
-[data-testid="stRadio"] [data-baseweb="radio"] div:first-child{background:#2c5243}
-
-/* ---- 顶部英雄区 ---- */
-.hero{background:linear-gradient(135deg,#0e211b 0%,#17382d 55%,#1f4a3a 100%);color:#f4f7f4;border-radius:18px;padding:30px 34px;margin:10px 0 18px;border:1px solid #2b4a3f;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;mask-image:radial-gradient(ellipse at 75% 40%,black,transparent 70%)}
-.hero .eyebrow{color:#8fb5a3}
-.hero h1{font-size:34px;font-weight:600;letter-spacing:-.035em;margin:6px 0 8px;color:#f4f7f4}
-.hero p{color:#a9c0b5;margin:0;font-size:14px;max-width:640px;line-height:1.55}
-
-/* ---- 徽章与胶囊 ---- */
-.badge{display:inline-flex;align-items:center;gap:7px;background:#e9f0ec;border:1px solid #d4e0da;color:#42604f;padding:6px 12px;border-radius:999px;font:500 10px 'DM Mono';letter-spacing:.06em}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#d59638;display:inline-block}
-.pill-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
-.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e1e8e3;border-radius:999px;padding:6px 13px;font-size:12px;color:#4c635a;box-shadow:0 1px 2px rgba(16,35,30,.04)}
-.pill b{color:#172d27;font-weight:600}
-.pill .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
-.pill .sep{color:#b6c5bd;padding:0 2px}
-.pill .muted{color:#93a89e;font-size:11px}
-
-/* ---- KPI 卡 ---- */
-.metric{background:#fff;border:1px solid #e1e8e3;border-radius:15px;padding:18px 20px 16px 24px;min-height:112px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(16,35,30,.04),0 10px 28px -18px rgba(16,35,30,.25)}
-.metric::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#367b65,#1d4133)}
-.metric-label{font:500 10.5px 'DM Mono';letter-spacing:.1em;text-transform:uppercase;color:#6b8178}
-.metric-value{font-size:28px;font-weight:600;letter-spacing:-.03em;color:#142a25;margin-top:8px;font-variant-numeric:tabular-nums}
-.metric-note{font-size:11.5px;color:#74887f;margin-top:2px}
-div[data-testid="stMetric"]{background:white;border:1px solid #e1e8e3;padding:15px 18px;border-radius:14px;box-shadow:0 1px 2px rgba(16,35,30,.04)}
-
-/* ---- 页签:默认样式,仅加深文字 ---- */
-.stTabs [data-baseweb="tab"]{color:#2b4438;font-weight:600}
-
-/* ---- 图表与表格 ---- */
-[data-testid="stDataFrame"]{border:1px solid #e1e8e3;border-radius:13px;overflow:hidden}
-[data-testid="stDataFrame"] [role="row"]:hover{background:#f4f7f5}
-[data-testid="stExpander"] details{border:1px solid #e1e8e3;border-radius:13px;background:#fff}
-[data-testid="stPlotlyChart"]{border:1px solid #e9eeeb;border-radius:13px;padding:6px;background:#fff}
-
-/* ---- 地图 ---- */
-.map-legend{display:flex;flex-wrap:wrap;gap:12px 26px;background:#fff;border:1px solid #e1e8e3;border-radius:12px;padding:12px 15px;color:#263b33;font-size:12px;box-shadow:0 1px 2px rgba(16,35,30,.04)}
-.map-key{display:inline-flex;align-items:center;gap:6px;margin:3px 10px 0 0}
+.eyebrow{font:500 11px 'DM Mono';letter-spacing:.13em;color:#658177;text-transform:uppercase}
+.hero{background:#142a25;color:#f4f7f4;border-radius:16px;padding:26px 30px;margin:8px 0 22px;border:1px solid #29423a}
+.hero h1{font-size:30px;letter-spacing:-.04em;margin:4px 0 7px;color:#f4f7f4}.hero p{color:#a9c0b5;margin:0;font-size:14px}
+.metric{background:#fff;border:1px solid #e1e8e3;border-radius:13px;padding:18px 20px;min-height:110px}
+.metric-label{font:500 11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;color:#6b8178}
+.metric-value{font-size:30px;font-weight:700;letter-spacing:-.04em;color:#152b25;margin-top:7px}
+.metric-note{font-size:12px;color:#74887f;margin-top:1px}
+.section-title{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#172d27;margin:4px 0 2px}
+.section-note{font-size:12px;color:#74887f;margin-bottom:12px}
+.panel{background:#fff;border:1px solid #e1e8e3;border-radius:13px;padding:18px 20px}
+.badge{display:inline-block;background:#fff3dd;color:#8b5a12;padding:5px 9px;border-radius:20px;font:500 10px 'DM Mono';letter-spacing:.04em}
+.stTabs [data-baseweb="tab-list"]{gap:8px}.stTabs [data-baseweb="tab"]{background:#e8eeea;border-radius:8px;padding:8px 14px;color:#2b4438}
+div[data-testid="stMetric"]{background:white;border:1px solid #e1e8e3;padding:15px 18px;border-radius:12px}
+.map-legend{display:flex;flex-wrap:wrap;gap:12px 24px;background:#fff;border:1px solid #e1e8e3;border-radius:10px;padding:10px 13px;color:#263b33;font-size:12px}
+.map-key{display:inline-flex;align-items:center;gap:5px;margin:4px 10px 0 0}
 .map-swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
 
-/* ---- 通用 ---- */
-.section-title{font-size:17px;font-weight:600;letter-spacing:-.02em;color:#172d27;margin:4px 0 2px}
-.section-note{font-size:12px;color:#74887f;margin-bottom:12px}
-.eyebrow{font:500 11px 'DM Mono';letter-spacing:.14em;color:#658177;text-transform:uppercase}
-.stAlert{border-radius:12px}
-.stDownloadButton button{background:#142a25;color:#f4f7f4;border:none;border-radius:10px;font-weight:600}
-.stDownloadButton button:hover{background:#24503f;color:#fff}
-[data-testid="stForm"] input{border-radius:10px !important;border:1px solid #d4e0da !important;background:#fbfcfb !important}
-[data-testid="stFormSubmitButton"] button{background:#142a25;color:#f4f7f4;border:none;border-radius:10px;font-weight:600;transition:all .15s ease}
-[data-testid="stFormSubmitButton"] button:hover{background:#24503f;color:#fff}
-::selection{background:#bfe0d4}
+/* 默认控件文字加深(与 UI 墨绿色调一致,不加任何高亮) */
+[data-testid="stRadio"] label p{color:#2b4438}
+[data-testid="stCheckbox"] label p{color:#2b4438}
+[data-testid="stCaptionContainer"] p{color:#4c635a}
+
+/* 情景胶囊行 */
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e1e8e3;border-radius:999px;padding:6px 13px;font-size:12px;color:#4c635a}
+.pill b{color:#172d27}
+.pill .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.pill .sep{color:#b6c5bd;padding:0 2px}
+.pill .muted{color:#7d9088;font-size:11px}
+
+/* 登录表单 */
+[data-testid="stForm"] input{border-radius:10px !important;border:1px solid #d4e0da !important}
+[data-testid="stFormSubmitButton"] button{background:#142a25;color:#f4f7f4;border:none;border-radius:10px;font-weight:600}
 </style>
 """, unsafe_allow_html=True)
 
