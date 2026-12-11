@@ -87,8 +87,8 @@ div[data-testid="stMetric"]{background:white;border:1px solid #e1e8e3;padding:15
 
 /* ---- 页签 ---- */
 .stTabs [data-baseweb="tab-list"]{gap:6px;background:#e7ece9;padding:5px;border-radius:12px;width:fit-content}
-.stTabs [data-baseweb="tab"]{background:transparent;border-radius:9px;padding:8px 18px;font-weight:600;font-size:.88rem;color:#5c726a}
-.stTabs [aria-selected="true"]{background:#142a25 !important;color:#f4f7f4 !important}
+.stTabs [data-baseweb="tab"]{background:#eef2f0;border-radius:9px;padding:8px 18px;font-weight:600;font-size:.88rem;color:#3c554b;border:1px solid #d9e3dd}
+.stTabs [aria-selected="true"]{background:#142a25 !important;color:#f4f7f4 !important;border-color:#142a25}
 .stTabs [data-baseweb="tab-highlight"]{display:none}
 
 /* ---- 图表与表格 ---- */
