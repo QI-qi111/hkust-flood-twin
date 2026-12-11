@@ -85,11 +85,8 @@ st.markdown("""
 .metric-note{font-size:11.5px;color:#74887f;margin-top:2px}
 div[data-testid="stMetric"]{background:white;border:1px solid #e1e8e3;padding:15px 18px;border-radius:14px;box-shadow:0 1px 2px rgba(16,35,30,.04)}
 
-/* ---- 页签 ---- */
-.stTabs [data-baseweb="tab-list"]{gap:6px;background:#e7ece9;padding:5px;border-radius:12px;width:fit-content}
-.stTabs [data-baseweb="tab"]{background:transparent;border-radius:9px;padding:8px 18px;font-weight:600;font-size:.88rem;color:#2b4438}
-.stTabs [aria-selected="true"]{background:#142a25 !important;color:#f4f7f4 !important}
-.stTabs [data-baseweb="tab-highlight"]{display:none}
+/* ---- 页签:默认样式,仅加深文字 ---- */
+.stTabs [data-baseweb="tab"]{color:#2b4438;font-weight:600}
 
 /* ---- 图表与表格 ---- */
 [data-testid="stDataFrame"]{border:1px solid #e1e8e3;border-radius:13px;overflow:hidden}
