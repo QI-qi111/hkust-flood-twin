@@ -553,7 +553,6 @@ with map_tab:
 with bim_tab:
     st.subheader(t("bim_subheader"))
     st.caption(t("bim_caption"))
-    st.caption(t("bim_note"))
     model_pick = st.radio(
         t("bim_model_pick"), [t("bim_ug4"), t("bim_ug89")], horizontal=True,
     )

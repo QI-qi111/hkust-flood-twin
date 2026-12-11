@@ -89,8 +89,6 @@ T = {
     "bim_ug89": {"en": "UG8-9 model", "zh": "UG8-9 模型"},
     "bim_walls": {"en": "walls", "zh": "墙体"},
     "bim_doors": {"en": "exterior doors", "zh": "外部门"},
-    "bim_note": {"en": "GIS stays the primary display; this page keeps BIM as an entrance attribute table plus a local 3D wireframe (Revit-exported geometry, local coordinates).",
-                 "zh": "以 GIS 展示为主；此页将 BIM 降级为入口属性表与局部三维线框（Revit 导出几何，模型内坐标）。"},
     "bim_model_pick": {"en": "Model", "zh": "选择模型"},
     "bim_3d_title": {"en": "Local 3D view", "zh": "局部三维视图"},
     "bim_table_title": {"en": "Entrance attribute table (BIM)", "zh": "入口属性表（BIM）"},
