@@ -29,7 +29,7 @@ st.set_page_config(page_title="Campus Flood Twin | HKUST", page_icon="◉", layo
                    initial_sidebar_state="expanded")
 
 if "lang" not in st.session_state:
-    st.session_state["lang"] = "zh"
+    st.session_state["lang"] = "en"
 LANG = st.session_state["lang"]
 RISK_KEY = {"Low": "risk_low", "Medium": "risk_medium", "High": "risk_high", "Undetermined": "risk_undetermined"}
 
