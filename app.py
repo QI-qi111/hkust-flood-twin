@@ -10,6 +10,7 @@ from rasterio.errors import RasterioIOError
 from shapely.errors import ShapelyError
 from streamlit.components.v1 import html as component_html
 
+from ai_assistant import ai_config, answer_question, apply_intent, parse_intent, summarize_scenario
 from bim_view import bim_attribute_table, wireframe_3d
 from campus_map import (
     ENTRANCE_LAYER, MAP_HEIGHT, deck_map, entrance_detail_rows, entrance_markers, folium_map, legend_html,
@@ -459,8 +460,8 @@ with cards[3]:
     metric(t("kpi_change"), f"{intervention_high - base_high:+d}" if evaluated else "—",
            t("kpi_change_note"))
 
-overview_tab, map_tab, bim_tab, assets_tab, model_tab = st.tabs(
-    [t("tab_overview"), t("tab_map"), t("tab_bim"), t("tab_assets"), t("tab_model")]
+overview_tab, map_tab, bim_tab, assets_tab, model_tab, ai_tab = st.tabs(
+    [t("tab_overview"), t("tab_map"), t("tab_bim"), t("tab_assets"), t("tab_model"), t("tab_ai")]
 )
 
 with overview_tab:
@@ -631,3 +632,79 @@ with model_tab:
     ].sort_values(["Building", "Level", "Entrance_ID"])
     with st.expander(t("assumed_expander").format(n=len(assumed_thresholds))):
         st.dataframe(assumed_thresholds, width="stretch", hide_index=True, height=340)
+
+with ai_tab:
+    st.subheader(t("tab_ai"))
+    if ai_config() is None:
+        st.info(t("ai_no_key"))
+    else:
+        # ---- 一键情景摘要 ----
+        st.markdown(f'<div class="section-title">{t("ai_summary_title")}</div>', unsafe_allow_html=True)
+        st.caption(t("ai_summary_hint"))
+        if st.button(t("ai_summary_button"), key="ai_summary_btn", width="stretch"):
+            with st.spinner(t("ai_spinner")):
+                ok, text = summarize_scenario(intervention, baseline, LANG)
+            if ok:
+                st.session_state["ai_summary"] = text
+                st.session_state.pop("ai_summary_error", None)
+            else:
+                st.session_state.pop("ai_summary", None)
+                st.session_state["ai_summary_error"] = (
+                    t("ai_not_configured") if text == "AI_NOT_CONFIGURED"
+                    else t("ai_call_failed").format(err=text))
+        if st.session_state.get("ai_summary"):
+            st.markdown(st.session_state["ai_summary"])
+        if st.session_state.get("ai_summary_error"):
+            st.error(st.session_state["ai_summary_error"])
+            st.session_state.pop("ai_summary_error", None)
+        st.divider()
+
+        # ---- 对话查询(意图解析 + 情景联动) ----
+        st.markdown(f'<div class="section-title">{t("ai_chat_title")}</div>', unsafe_allow_html=True)
+        st.caption(t("ai_chat_caption"))
+        pending = st.session_state.pop("ai_pending_question", None)
+        if pending:
+            with st.spinner(t("ai_spinner")):
+                ok, text = answer_question(pending, intervention, baseline, LANG)
+            note = st.session_state.pop("ai_applied_note", None)
+            reply = text if ok else (
+                t("ai_not_configured") if text == "AI_NOT_CONFIGURED"
+                else t("ai_call_failed").format(err=text))
+            if note:
+                reply = f"✅ {note}\n\n{reply}"
+            st.session_state.setdefault("ai_messages", []).append({"role": "assistant", "content": reply})
+            st.rerun()
+        for msg in st.session_state.get("ai_messages", []):
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+        user_input = st.chat_input(t("ai_chat_placeholder"), key="ai_chat_input")
+        if user_input:
+            st.session_state.setdefault("ai_messages", []).append({"role": "user", "content": user_input})
+            with st.spinner(t("ai_spinner")):
+                intent = parse_intent(user_input, LANG)
+            if intent is None:
+                st.session_state["ai_messages"].append(
+                    {"role": "assistant", "content": t("ai_call_failed").format(err="intent parse")})
+                st.rerun()
+            action = intent.get("action", "other")
+            if action == "set_scenario":
+                changes = apply_intent(intent)
+                if changes:
+                    st.session_state["ai_applied_note"] = t("ai_applied").format(changes=", ".join(changes))
+                    st.session_state["ai_pending_question"] = intent.get("question") or user_input
+                else:
+                    st.session_state["ai_messages"].append(
+                        {"role": "assistant", "content": t("ai_call_failed").format(err="no valid parameters")})
+                st.rerun()
+            elif action == "ask_only":
+                with st.spinner(t("ai_spinner")):
+                    ok, text = answer_question(user_input, intervention, baseline, LANG)
+                reply = text if ok else (
+                    t("ai_not_configured") if text == "AI_NOT_CONFIGURED"
+                    else t("ai_call_failed").format(err=text))
+                st.session_state["ai_messages"].append({"role": "assistant", "content": reply})
+                st.rerun()
+            else:
+                st.session_state["ai_messages"].append(
+                    {"role": "assistant", "content": t("ai_unrelated")})
+                st.rerun()

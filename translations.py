@@ -118,6 +118,29 @@ T = {
                            "zh": "此部署尚未配置登录凭据（请在 .streamlit/secrets.toml 或云端 Secrets 面板中设置）。"},
     "login_footer": {"en": "Course project · DISC5103 · entrance flood screening",
                      "zh": "课程项目 · DISC5103 · 入口洪水筛查"},
+    "tab_ai": {"en": "AI Assistant", "zh": "AI 助手"},
+    "ai_no_key": {"en": "The AI assistant is not configured on this deployment. Add an `[ai]` section "
+                        "(`api_key`, `base_url`, `model`) to `.streamlit/secrets.toml` (local) or the cloud "
+                        "Secrets panel, then reboot the app.",
+                  "zh": "此部署尚未配置 AI 助手。请在 `.streamlit/secrets.toml`（本机）或云端 Secrets 面板中"
+                        "添加 `[ai]` 配置段（`api_key`、`base_url`、`model`），然后重启应用。"},
+    "ai_summary_title": {"en": "Scenario summary", "zh": "情景摘要"},
+    "ai_summary_button": {"en": "Generate scenario summary", "zh": "生成情景摘要"},
+    "ai_summary_hint": {"en": "One click: the assistant reads the current baseline/intervention results and "
+                              "writes a short risk summary with operational recommendations.",
+                        "zh": "一键生成：助手读取当前基线/干预结果，写一段风险总结与运营建议。"},
+    "ai_chat_title": {"en": "Ask the dashboard", "zh": "对话查询"},
+    "ai_chat_caption": {"en": "Natural-language control of the intervention scenario, e.g. "
+                             "\"set the intervention rainfall to 150 and block the drains, then tell me the "
+                             "five most dangerous entrances\".",
+                        "zh": "用自然语言控制干预情景，例如：“把干预雨强调到 150、排水堵死，告诉我最危险的 5 个门”。"},
+    "ai_chat_placeholder": {"en": "Ask or command the dashboard…", "zh": "提问或下达情景指令…"},
+    "ai_spinner": {"en": "AI is analysing…", "zh": "AI 分析中…"},
+    "ai_applied": {"en": "Scenario updated: {changes}.", "zh": "情景已更新：{changes}。"},
+    "ai_not_configured": {"en": "AI assistant is not configured.", "zh": "AI 助手未配置。"},
+    "ai_call_failed": {"en": "AI call failed: {err}", "zh": "AI 调用失败：{err}"},
+    "ai_unrelated": {"en": "I can only help with the flood-risk dashboard — ask about scenarios, entrances, or give a scenario command.",
+                     "zh": "我只能回答洪水看板相关的问题——请提问情景/入口相关内容，或下达情景指令。"},
     "surface_paved": {"en": "Paved walkway", "zh": "铺装步道"},
     "surface_drain": {"en": "Concrete drain", "zh": "混凝土排水沟"},
     "surface_rough": {"en": "Rough natural path", "zh": "粗糙自然路径"},
