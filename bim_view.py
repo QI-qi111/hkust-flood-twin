@@ -26,6 +26,17 @@ ATTRIBUTE_LABEL_KEYS = {
 }
 
 
+def has_wireframe_data(buildings):
+    """Return available (prefix, building_codes) pairs whose wall/door CAD CSVs exist and match."""
+    present = set(str(b) for b in buildings)
+    available = []
+    for prefix, codes in (("ug4", ["UG4"]), ("ug89", ["UG8", "UG9"])):
+        if any(c in present for c in codes):
+            if (DATA / f"walls_{prefix}.csv").is_file() and (DATA / f"doors_{prefix}.csv").is_file():
+                available.append((prefix, codes))
+    return available
+
+
 def _load_plan(prefix):
     walls = pd.read_csv(DATA / f"walls_{prefix}.csv")
     doors = pd.read_csv(DATA / f"doors_{prefix}.csv")

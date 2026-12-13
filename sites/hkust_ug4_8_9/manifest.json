@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "site_id": "hkust_ug4_8_9",
+  "site_name": "HKUST Campus (UG4, UG8, UG9)",
+  "description": "0.5m LiDAR DTM runoff accumulation coupled with 53 exterior doors across UG4, UG8, and UG9.",
+  "generated_at_utc": "2026-12-12T10:57:00.135065+00:00",
+  "pipeline_mode": "full",
+  "projected_crs": "Hong Kong 1980 Grid System",
+  "projected_epsg": null,
+  "dtm_resolution_m": [
+    0.5,
+    0.5
+  ],
+  "center_wgs84": {
+    "lon": 114.267839,
+    "lat": 22.3362844
+  },
+  "bbox_wgs84": [
+    114.2670902,
+    22.3361726,
+    114.2685606,
+    22.3370702
+  ],
+  "door_count": 53,
+  "building_count": 778,
+  "entrance_buildings": [
+    "UG4",
+    "UG8",
+    "UG9"
+  ],
+  "building_name_map": {
+    "UG4": "Undergraduate Hall IV",
+    "UG8": "Undergraduate Hall VIII",
+    "UG9": "Undergraduate Hall IX"
+  },
+  "hydrology_params": {
+    "min_slope": 0.005,
+    "building_burn_height_m": 20.0,
+    "breach_method": "full",
+    "breach_dist_m": 100.0,
+    "flow_algorithm": "fd8",
+    "entrance_buffer_radius_m": 2.0
+  },
+  "files": {
+    "entrances_geojson": "entrances.geojson",
+    "entrances_csv": "entrances.csv",
+    "entrances_twin_compat_xlsx": "entrances_twin_compat.xlsx",
+    "buildings_geojson": "buildings.geojson",
+    "buildings_stats_gpkg": "buildings_stats.gpkg",
+    "dtm_raster": "rasters/01_DTM_Merged.tif",
+    "catchment_raster": "rasters/07_Catchment_Area_A_m2.tif",
+    "slope_decimal_raster": "rasters/04_Slope_S.tif",
+    "slope_percent_raster": "rasters/03_Slope_Percent.tif"
+  },
+  "overlays": {
+    "catchment": {
+      "file": "catchment_overlay.png",
+      "bounds_wgs84": [
+        114.2543521,
+        22.328004,
+        114.2762035,
+        22.3442698
+      ],
+      "size_px": [
+        1200,
+        966
+      ]
+    },
+    "slope": {
+      "file": "slope_overlay.png",
+      "bounds_wgs84": [
+        114.2543521,
+        22.328004,
+        114.2762035,
+        22.3442698
+      ],
+      "size_px": [
+        1200,
+        966
+      ]
+    }
+  },
+  "validation_summary": {
+    "catchment_area_m2_vs_A_max": {
+      "n": 53,
+      "pearson_r": 0.99993,
+      "mae": 171.6389,
+      "median_rel_diff_pct": 4.34,
+      "computed_max": 94743.04,
+      "reference_max": 93547.44
+    },
+    "slope_mean_vs_S_mean": {
+      "n": 53,
+      "pearson_r": 1.0,
+      "mae": 0.0001,
+      "median_rel_diff_pct": 0.0,
+      "computed_max": 0.5633,
+      "reference_max": 0.5633
+    }
+  }
+}

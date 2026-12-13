@@ -9,6 +9,7 @@ from pydeck.types import String
 
 from flood_data import BUILDING_FLOW_COLORS, SLOPE_BREAKS, SLOPE_COLORS
 from flood_model import RISK_COLORS
+from site_manager import CATCHMENT_BREAKS, CATCHMENT_COLORS
 from translations import tr
 
 ENTRANCE_LAYER = "entrances"
@@ -76,14 +77,18 @@ def _zoom_for_bounds(bounds, width_px=700, height_px=MAP_HEIGHT, pad=0.55):
     height_m = max(y1 - y0, 1e-6)
     meters_per_pixel = max(width_m / (width_px * pad), height_m / (height_px * pad))
     zoom = math.log2(40_075_016.686 / (256 * meters_per_pixel))
-    return max(14.0, min(18.5, zoom))
+    return max(10.0, min(18.5, zoom))
 
 
-def deck_map(points, buildings=None, slope=None, *, show_entrances=True, focus=None, lang="en"):
+def deck_map(points, buildings=None, slope=None, catchment=None, *, show_entrances=True, focus=None, lang="en"):
     layers = []
     if slope is not None:
         layers.append(pdk.Layer(
             "BitmapLayer", id="slope", image=String(slope["image"]), bounds=slope["bounds"], opacity=.72,
+        ))
+    if catchment is not None:
+        layers.append(pdk.Layer(
+            "BitmapLayer", id="catchment", image=String(catchment["image"]), bounds=catchment["bounds"], opacity=.80,
         ))
     if buildings is not None:
         layers.append(pdk.Layer(
@@ -119,7 +124,7 @@ def deck_map(points, buildings=None, slope=None, *, show_entrances=True, focus=N
     )
 
 
-def folium_map(points, buildings=None, slope=None, *, show_entrances=True, focus=None, lang="en"):
+def folium_map(points, buildings=None, slope=None, catchment=None, *, show_entrances=True, focus=None, lang="en"):
     if focus is not None:
         location = [(focus[1] + focus[3]) / 2, (focus[0] + focus[2]) / 2]
     else:
@@ -133,6 +138,11 @@ def folium_map(points, buildings=None, slope=None, *, show_entrances=True, focus
         left, bottom, right, top = slope["bounds"]
         folium.raster_layers.ImageOverlay(
             image=slope["image"], bounds=[[bottom, left], [top, right]], opacity=.72,
+        ).add_to(campus)
+    if catchment is not None:
+        left, bottom, right, top = catchment["bounds"]
+        folium.raster_layers.ImageOverlay(
+            image=catchment["image"], bounds=[[bottom, left], [top, right]], opacity=.80,
         ).add_to(campus)
     if buildings is not None and buildings["features"]:
         folium.GeoJson(
@@ -158,7 +168,7 @@ def folium_map(points, buildings=None, slope=None, *, show_entrances=True, focus
     return campus.get_root().render()
 
 
-def legend_html(flow_breaks, show_slope=False, show_entrances=True, lang="en"):
+def legend_html(flow_breaks, show_slope=False, show_catchment=False, show_entrances=True, lang="en"):
     def swatch(label, color):
         return (f'<span class="map-key"><span class="map-swatch" style="background:{color}">'
                 f'</span>{escape(label)}</span>')
@@ -178,6 +188,11 @@ def legend_html(flow_breaks, show_slope=False, show_entrances=True, lang="en"):
             for key, (label, color), lower, upper in intervals
         )
         legends.append(f'<div><b>{tr(lang, "legend_building_flow")}</b><br>{building_items}</div>')
+    if show_catchment:
+        starts = (50, *CATCHMENT_BREAKS[:-1])
+        bands = [f"{int(low):,}–<{int(high):,}" for low, high in zip(starts, CATCHMENT_BREAKS)] + [f"≥{int(CATCHMENT_BREAKS[-1]):,} m²"]
+        catch_items = "".join(swatch(band, color) for band, color in zip(bands, CATCHMENT_COLORS))
+        legends.append(f'<div><b>{tr(lang, "legend_catchment")}</b><br>{catch_items}</div>')
     if show_slope:
         starts = (0, *SLOPE_BREAKS[:-1])
         bands = [f"{low}–<{high}%" for low, high in zip(starts, SLOPE_BREAKS)] + [f"≥{SLOPE_BREAKS[-1]}%"]

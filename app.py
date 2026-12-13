@@ -11,18 +11,20 @@ from shapely.errors import ShapelyError
 from streamlit.components.v1 import html as component_html
 
 from ai_assistant import ai_config, answer_question, apply_intent, parse_intent, summarize_scenario
-from bim_view import bim_attribute_table, wireframe_3d
+from bim_view import bim_attribute_table, has_wireframe_data, wireframe_3d
 from campus_map import (
     ENTRANCE_LAYER, MAP_HEIGHT, deck_map, entrance_detail_rows, entrance_markers, folium_map, legend_html,
 )
 
-from flood_data import (
-    BUILDINGS, CATCHMENT, DOOR_BUILDING_NAMES, MASTER, SLOPE,
-    load_building_layer, load_entrances, attach_building_flow, load_slope_overlay,
-)
+from flood_data import MASTER
 from flood_model import (
     MODEL_VERSION, OPEN_RATIOS, RAINFALL, RISK_COLORS, ROUGHNESS,
     RUNOFF_COEFFICIENTS, Scenario, calculate,
+)
+from gis_builder_ui import render_gis_builder_tab
+from site_manager import (
+    attach_site_building_flow, compute_site_focus, discover_sites,
+    load_site_buildings, load_site_entrances, load_site_overlay, site_revision_token,
 )
 from translations import T, tr
 
@@ -180,18 +182,18 @@ def risk_color_by_display():
 
 
 @st.cache_data
-def cached_entrance_inventory(revisions):
-    return load_entrances()
+def cached_site_entrances(_site, site_id, rev):
+    return load_site_entrances(_site)
 
 
 @st.cache_data
-def cached_campus_footprints(revision):
-    return load_building_layer()
+def cached_site_buildings(_site, site_id, rev):
+    return load_site_buildings(_site)
 
 
 @st.cache_data
-def slope_overlay(revision):
-    return load_slope_overlay()
+def cached_site_overlay(_site, site_id, kind, rev):
+    return load_site_overlay(_site, kind)
 
 
 def rainfall_control(key, label, default_code):
@@ -270,19 +272,25 @@ def show_entrance_popup(door):
 
 
 @st.fragment
-def render_map(intervention, footprints, breaks, building_error, focus):
+def render_map(active_site, rev, intervention, footprints, breaks, building_error, focus):
     st.subheader(t("map_subheader"))
     map_provider = st.radio(
         t("basemap"), ["CARTO (PyDeck)", "OpenStreetMap (Folium)"],
         horizontal=True, help=t("basemap_help"),
     )
-    layer_controls = st.columns(3)
+    layer_controls = st.columns(4)
     with layer_controls[0]:
-        show_buildings = st.checkbox(t("layer_buildings"), value=True)
+        show_buildings = st.checkbox(t("layer_buildings"), value=True, key=f"layer_bld_{active_site.site_id}")
     with layer_controls[1]:
-        show_slope = st.checkbox(t("layer_slope"))
+        show_catchment = st.checkbox(
+            t("layer_catchment"),
+            value=(active_site.kind == "package"),
+            key=f"layer_cat_{active_site.site_id}",
+        )
     with layer_controls[2]:
-        show_entrances = st.checkbox(t("layer_entrances"), value=True)
+        show_slope = st.checkbox(t("layer_slope"), value=False, key=f"layer_slp_{active_site.site_id}")
+    with layer_controls[3]:
+        show_entrances = st.checkbox(t("layer_entrances"), value=True, key=f"layer_ent_{active_site.site_id}")
     if show_entrances:
         st.caption(t("map_pick_caption"))
     mapped = intervention.loc[
@@ -294,28 +302,40 @@ def render_map(intervention, footprints, breaks, building_error, focus):
 
     if show_buildings and building_error:
         st.warning(t("map_building_error").format(err=building_error))
+    catchment = None
+    if show_catchment:
+        try:
+            catchment = cached_site_overlay(active_site, active_site.site_id, "catchment", rev)
+        except (OSError, ValueError, RasterioIOError) as error:
+            st.warning(t("map_catchment_error").format(err=error))
     slope = None
     if show_slope:
         try:
-            slope = slope_overlay(SLOPE.stat().st_mtime_ns)
+            slope = cached_site_overlay(active_site, active_site.site_id, "slope", rev)
         except (OSError, ValueError, RasterioIOError) as error:
             st.warning(t("map_slope_error").format(err=error))
-    legend = legend_html(breaks if show_buildings else None, slope is not None, show_entrances, LANG)
+    legend = legend_html(
+        breaks if show_buildings else None,
+        show_slope=(slope is not None),
+        show_catchment=(catchment is not None),
+        show_entrances=show_entrances,
+        lang=LANG,
+    )
     if legend:
         st.markdown(legend, unsafe_allow_html=True)
     points = entrance_markers(mapped, LANG)
     buildings = footprints if show_buildings and footprints["features"] else None
     if map_provider == "OpenStreetMap (Folium)":
         st.session_state.pop("map_popup_entrance", None)
-        component_html(folium_map(points, buildings, slope, show_entrances=show_entrances,
+        component_html(folium_map(points, buildings, slope, catchment, show_entrances=show_entrances,
                                   focus=focus, lang=LANG),
                        height=MAP_HEIGHT, scrolling=False)
         return
 
     # Keep map interactions within this fragment so the active tab survives.
     state = st.pydeck_chart(
-        deck_map(points, buildings, slope, show_entrances=show_entrances, focus=focus, lang=LANG),
-        key="campus_points", height=MAP_HEIGHT,
+        deck_map(points, buildings, slope, catchment, show_entrances=show_entrances, focus=focus, lang=LANG),
+        key=f"campus_points_{active_site.site_id}", height=MAP_HEIGHT,
         on_select="rerun" if show_entrances else "ignore", selection_mode="single-object",
     )
     if not show_entrances:
@@ -339,52 +359,75 @@ def render_map(intervention, footprints, breaks, building_error, focus):
             show_entrance_popup(door)
 
 
+sites = discover_sites()
+if not sites:
+    st.error("No Site Packages (sites/*/manifest.json) or legacy data files found.")
+    st.stop()
+
+site_map = {s.site_id: s for s in sites}
+site_ids = [s.site_id for s in sites]
+if st.session_state.get("selected_site_id") not in site_map:
+    st.session_state["selected_site_id"] = site_ids[0]
+
 with st.sidebar:
     st.markdown(f'<div class="eyebrow">{t("eyebrow_sidebar")}</div>', unsafe_allow_html=True)
     st.title(t("scenario_controls"))
     st.caption(t("scenario_caption"))
+    selected_site_id = st.selectbox(
+        t("site_select"),
+        site_ids,
+        key="selected_site_id",
+        format_func=lambda sid: (
+            f"{site_map[sid].site_name} "
+            f"[{t('site_source_legacy') if site_map[sid].kind == 'legacy' else t('site_source_package')}]"
+        ),
+    )
+    active_site = site_map[selected_site_id]
+    res_meta = active_site.manifest.get("dtm_resolution_m", ["?", "?"])
+    res_label = f"{res_meta[0]}×{res_meta[1]} m" if isinstance(res_meta, (list, tuple)) and len(res_meta) >= 2 else str(res_meta)
+    st.caption(
+        t("site_meta_caption").format(
+            crs=active_site.manifest.get("projected_crs", "?"),
+            res=res_label,
+            mode=active_site.manifest.get("pipeline_mode", active_site.kind),
+        )
+    )
     st.divider()
 
+rev = site_revision_token(active_site)
 try:
-    doors = cached_entrance_inventory(tuple(path.stat().st_mtime_ns for path in (MASTER, CATCHMENT, SLOPE)))
+    doors = cached_site_entrances(active_site, active_site.site_id, rev)
 except (OSError, ValueError, BadZipFile, RasterioIOError) as error:
     st.error(f"Could not load entrance data: {error}")
     st.stop()
 if doors.empty:
-    st.error("The master workbook has no doors marked as exterior.")
+    st.error("Selected site has no exterior entrances.")
     st.stop()
 
 building_error = None
 try:
-    footprints, breaks = cached_campus_footprints(BUILDINGS.stat().st_mtime_ns)
+    footprints, breaks = cached_site_buildings(active_site, active_site.site_id, rev)
 except (OSError, ValueError, DataSourceError, DataLayerError, ShapelyError) as error:
     building_error = str(error)
     footprints, breaks = {"type": "FeatureCollection", "features": []}, None
-doors = attach_building_flow(doors, footprints)
-
-# 地图聚焦范围:UG4 / UG8 / UG9 三栋楼的外接框(WGS84)
-focus = None
-hall_names = set(DOOR_BUILDING_NAMES.values())
-if footprints["features"]:
-    hall_features = [f for f in footprints["features"] if f["properties"]["name"] in hall_names]
-    if hall_features:
-        rings = []
-        for feature in hall_features:
-            geometry = feature["geometry"]
-            if geometry["type"] == "Polygon":
-                rings.append(geometry["coordinates"][0])
-            elif geometry["type"] == "MultiPolygon":
-                rings.extend(polygon[0] for polygon in geometry["coordinates"])
-        if rings:
-            lons = [point[0] for ring in rings for point in ring]
-            lats = [point[1] for ring in rings for point in ring]
-            focus = (min(lons), min(lats), max(lons), max(lats))
+doors = attach_site_building_flow(doors, footprints, active_site)
+focus = compute_site_focus(doors, footprints, active_site)
 
 with st.sidebar:
     building_options = sorted(doors["Building"].unique())
-    buildings = st.multiselect("Buildings", building_options, default=building_options)
+    buildings = st.multiselect(
+        "Buildings",
+        building_options,
+        default=building_options,
+        key=f"buildings_{active_site.site_id}",
+    )
     available_floors = sorted(doors.loc[doors["Building"].isin(buildings), "Level"].unique())
-    floors = st.multiselect("Floors", available_floors, default=available_floors)
+    floors = st.multiselect(
+        "Floors",
+        available_floors,
+        default=available_floors,
+        key=f"floors_{active_site.site_id}",
+    )
     st.divider()
 
     st.caption(t("presets_caption"))
@@ -431,7 +474,7 @@ intervention_high = int(intervention["Risk_Level"].eq("High").sum())
 
 st.markdown(f'<div class="eyebrow">OPERATIONS / FLOOD SCENARIO LAB</div>', unsafe_allow_html=True)
 st.markdown(
-    f'<div class="hero"><div class="eyebrow" style="color:#8fb5a3">{t("hero_kicker")}</div>'
+    f'<div class="hero"><div class="eyebrow" style="color:#8fb5a3">{t("hero_kicker")} · {active_site.site_name}</div>'
     f'<h1>{t("hero_title")}</h1><p>{t("hero_sub")}</p></div>',
     unsafe_allow_html=True,
 )
@@ -439,6 +482,12 @@ st.markdown(f'<span class="badge">{t("demo_badge")}</span>'
             f'<span style="margin-left:8px" class="badge" >{t("screening_tag")}</span>'
             , unsafe_allow_html=True)
 import datetime as _dt
+if active_site.kind == "package" and active_site.manifest_path and active_site.manifest_path.exists():
+    _updated_ts = active_site.manifest_path.stat().st_mtime
+elif MASTER.exists():
+    _updated_ts = MASTER.stat().st_mtime
+else:
+    _updated_ts = _dt.datetime.now().timestamp()
 st.markdown(
     f'<div class="pill-row">'
     f'<span class="pill"><span class="dot" style="background:#7aa8a0"></span><b>{t("baseline")}</b>'
@@ -449,7 +498,7 @@ st.markdown(
     f'{t("chip_drain")} {drain1:.0%} <span class="sep">·</span>'
     f'{t("chip_barrier")} {barrier_mm/10:.0f} cm</span>'
     f'<span class="pill"><span class="muted">{t("data_updated")}</span> '
-    f'{_dt.datetime.fromtimestamp(MASTER.stat().st_mtime):%Y-%m-%d} · 53 {t("pill_doors")}</span>'
+    f'{_dt.datetime.fromtimestamp(_updated_ts):%Y-%m-%d} · {len(doors)} {t("pill_doors")}</span>'
     f'</div>',
     unsafe_allow_html=True,
 )
@@ -469,8 +518,8 @@ with cards[3]:
     metric(t("kpi_change"), f"{intervention_high - base_high:+d}" if evaluated else "—",
            t("kpi_change_note"))
 
-overview_tab, map_tab, bim_tab, assets_tab, ai_tab = st.tabs(
-    [t("tab_overview"), t("tab_map"), t("tab_bim"), t("tab_assets"), t("tab_ai")]
+overview_tab, map_tab, bim_tab, assets_tab, ai_tab, builder_tab = st.tabs(
+    [t("tab_overview"), t("tab_map"), t("tab_bim"), t("tab_assets"), t("tab_ai"), t("tab_builder")]
 )
 
 with overview_tab:
@@ -558,25 +607,32 @@ with overview_tab:
             st.dataframe(styler, use_container_width=True, hide_index=True)
 
 with map_tab:
-    render_map(intervention, footprints, breaks, building_error, focus)
+    render_map(active_site, rev, intervention, footprints, breaks, building_error, focus)
 
 with bim_tab:
     st.subheader(t("bim_subheader"))
     st.caption(t("bim_caption"))
-    model_pick = st.radio(
-        t("bim_model_pick"), [t("bim_ug4"), t("bim_ug89")], horizontal=True,
-    )
-    prefix = "ug4" if model_pick == t("bim_ug4") else "ug89"
-    model_buildings = ["UG4"] if prefix == "ug4" else ["UG8", "UG9"]
-    left, right = st.columns([1, 1.15])
-    with left:
-        st.markdown(f'<div class="section-title">{t("bim_3d_title")}</div>', unsafe_allow_html=True)
-        fig, matched = wireframe_3d(prefix, intervention, LANG)
-        st.plotly_chart(fig, use_container_width=True)
-        st.caption(f"{matched} " + t("bim_doors"))
-    with right:
+    wireframes = has_wireframe_data(selected["Building"].unique())
+    if wireframes:
+        label_map = {"ug4": t("bim_ug4"), "ug89": t("bim_ug89")}
+        options = [label_map.get(p, p.upper()) for p, _ in wireframes]
+        model_pick = st.radio(t("bim_model_pick"), options, horizontal=True, key=f"bim_pick_{active_site.site_id}")
+        picked_idx = options.index(model_pick)
+        prefix, model_buildings = wireframes[picked_idx]
+        left, right = st.columns([1, 1.15])
+        with left:
+            st.markdown(f'<div class="section-title">{t("bim_3d_title")}</div>', unsafe_allow_html=True)
+            fig, matched = wireframe_3d(prefix, intervention, LANG)
+            st.plotly_chart(fig, use_container_width=True)
+            st.caption(f"{matched} " + t("bim_doors"))
+        with right:
+            st.markdown(f'<div class="section-title">{t("bim_table_title")}</div>', unsafe_allow_html=True)
+            table = bim_attribute_table(intervention, LANG, buildings=model_buildings)
+            st.dataframe(table, width="stretch", hide_index=True)
+    else:
+        st.info(t("bim_no_wireframe"))
         st.markdown(f'<div class="section-title">{t("bim_table_title")}</div>', unsafe_allow_html=True)
-        table = bim_attribute_table(intervention, LANG, buildings=model_buildings)
+        table = bim_attribute_table(intervention, LANG)
         st.dataframe(table, width="stretch", hide_index=True)
 
 with assets_tab:
@@ -690,3 +746,6 @@ with ai_tab:
         if st.session_state.get("ai_summary_error"):
             st.error(st.session_state["ai_summary_error"])
             st.session_state.pop("ai_summary_error", None)
+
+with builder_tab:
+    render_gis_builder_tab(LANG, active_site)

@@ -1,0 +1,103 @@
+# Site Configuration: HKUST (UG4 + UG8 + UG9)
+# All site-specific paths, CRS, regex filters, and column mappings live here.
+# The src/gis_hydrology engine contains zero hardcoded HKUST or EPSG:2326 assumptions.
+
+site:
+  site_id: hkust_ug4_8_9
+  site_name: "HKUST Campus (UG4, UG8, UG9)"
+  description: "0.5m LiDAR DTM runoff accumulation coupled with 53 exterior doors across UG4, UG8, and UG9."
+
+dtm:
+  paths:
+    - "gis_data/DTM_2020_TIFF"
+  # Match only raw CEDD 0.5m tiles, excluding precomputed 01_*..07_* derived rasters
+  include_regex: "^(11NE|12NW).*\\.tif$"
+  fallback_crs: "EPSG:2326"
+  nodata: -9999.0
+  min_valid_elev: 0.0
+
+buildings:
+  path: "gis_data/DTM_2020_TIFF/HKUST_Building_2326.gpkg"
+  layer: "building"
+  name_fields:
+    - "name:en"
+    - "name"
+  building_name_map:
+    UG4: "Undergraduate Hall IV"
+    UG8: "Undergraduate Hall VIII"
+    UG9: "Undergraduate Hall IX"
+  clip_to_dtm: true
+  stat_buffer_m: 2.0
+
+entrances:
+  path: "output/ALL_UG4_UG8_UG9_Entrances.csv"
+  source_crs: "EPSG:2326"
+  x_col: "X_HK1980"
+  y_col: "Y_HK1980"
+  id_col: "Master_Door_ID"
+  column_mapping:
+    Master_Door_ID: door_id
+    Building: building_id
+    Level: level
+    Level_Elev_m: level_elev_m
+    Family_Type: door_type
+    Door_Category: door_category
+    Width_B_m: width_b_m
+    Height_m: height_m
+    dz_m: threshold_dz_m
+    Location_Desc: location_desc
+    Side: side
+    Is_Elevated: is_elevated
+  reference_compare_cols:
+    catchment_area_m2: A_max
+    slope_mean: S_mean
+
+bim_table:
+  path: "UG_doors_master.xlsx"
+  sheet_name: "Doors"
+  header_row: 0
+  expand_merged_cells: true
+  join_key_entrances: door_id
+  join_key_bim: door_id
+  filter_col: exterior
+  filter_values:
+    - "yes"
+    - "是"
+  column_mapping:
+    door_id: door_id
+    sill_m: sill_m
+    threshold_elev_m: threshold_elev_m
+    ground_elev_m: ground_elev_m
+    "Δz_m": threshold_dz_m
+    dz_source: dz_source
+    exterior: exterior
+  override_fields:
+    - threshold_dz_m
+    - dz_source
+    - sill_m
+    - threshold_elev_m
+    - ground_elev_m
+
+hydrology:
+  min_slope: 0.005
+  building_burn_height_m: 20.0
+  # "full" = resolution-independent BreachDepressions (recommended, matches QGIS r.watershed r=0.9999);
+  # "least_cost" = bounded search using breach_dist_m
+  breach_method: full
+  breach_dist_m: 100.0
+  flow_algorithm: fd8
+  entrance_buffer_radius_m: 2.0
+  fallback_catchment_m2: 200.0
+  fallback_slope: 0.05
+
+reuse_rasters:
+  dtm_merged: "gis_data/DTM_2020_TIFF/01_HKUST_DTM_Raw.tif"
+  slope_decimal: "gis_data/DTM_2020_TIFF/04_Slope_S.tif"
+  slope_percent: "gis_data/DTM_2020_TIFF/03_Slope_Percent.tif"
+  catchment_area: "gis_data/DTM_2020_TIFF/07_Catchment_Area_A_m2.tif"
+
+export:
+  output_root: "output/sites"
+  export_overlays: true
+  overlay_max_dim: 1200
+  export_twin_compat_xlsx: true
