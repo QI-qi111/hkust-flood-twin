@@ -17,7 +17,7 @@ from campus_map import (
 )
 
 from flood_data import (
-    BUILDINGS, CATCHMENT, CATCHMENT_FALLBACK_SOURCE, DOOR_BUILDING_NAMES, MASTER, SLOPE,
+    BUILDINGS, CATCHMENT, DOOR_BUILDING_NAMES, MASTER, SLOPE,
     load_building_layer, load_entrances, attach_building_flow, load_slope_overlay,
 )
 from flood_model import (
@@ -469,8 +469,8 @@ with cards[3]:
     metric(t("kpi_change"), f"{intervention_high - base_high:+d}" if evaluated else "—",
            t("kpi_change_note"))
 
-overview_tab, map_tab, bim_tab, assets_tab, model_tab, ai_tab = st.tabs(
-    [t("tab_overview"), t("tab_map"), t("tab_bim"), t("tab_assets"), t("tab_model"), t("tab_ai")]
+overview_tab, map_tab, bim_tab, assets_tab, ai_tab = st.tabs(
+    [t("tab_overview"), t("tab_map"), t("tab_bim"), t("tab_assets"), t("tab_ai")]
 )
 
 with overview_tab:
@@ -618,29 +618,6 @@ with assets_tab:
         st.download_button(t("export_csv"),
                            detail.to_csv(index=False).encode("utf-8-sig"),
                            "campus_flood_scenarios.csv", "text/csv")
-
-with model_tab:
-    st.subheader(t("tab_model"))
-    coverage = st.columns(3)
-    with coverage[0]:
-        st.metric(t("model_located"), f"{doors[['x_m', 'y_m']].notna().all(axis=1).sum()}/{len(doors)}")
-    with coverage[1]:
-        fallbacks = int(doors["Catchment_Source"].eq(CATCHMENT_FALLBACK_SOURCE).sum())
-        st.metric(t("model_catchment_ok"), f"{len(doors) - fallbacks}/{len(doors)}",
-                  help=t("model_catchment_help").format(n=fallbacks))
-    with coverage[2]:
-        st.metric(t("model_thresholds"), f"{doors['Delta_z'].notna().sum()}/{len(doors)}")
-
-    st.markdown(tr(LANG, "model_sources"))
-    st.markdown(tr(LANG, "model_refs"))
-    st.markdown(tr(LANG, "model_formulas"))
-    st.markdown(tr(LANG, "model_limits"))
-    assumed_thresholds = doors.loc[
-        doors["Threshold_Status"].eq("Assumed (member master)"),
-        ["Entrance_ID", "Building", "Level", "Threshold_Status"],
-    ].sort_values(["Building", "Level", "Entrance_ID"])
-    with st.expander(t("assumed_expander").format(n=len(assumed_thresholds))):
-        st.dataframe(assumed_thresholds, width="stretch", hide_index=True, height=340)
 
 with ai_tab:
     st.subheader(t("tab_ai"))
