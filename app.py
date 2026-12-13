@@ -638,27 +638,6 @@ with ai_tab:
     if ai_config() is None:
         st.info(t("ai_no_key"))
     else:
-        # ---- 一键情景摘要 ----
-        st.markdown(f'<div class="section-title">{t("ai_summary_title")}</div>', unsafe_allow_html=True)
-        st.caption(t("ai_summary_hint"))
-        if st.button(t("ai_summary_button"), key="ai_summary_btn", width="stretch"):
-            with st.spinner(t("ai_spinner")):
-                ok, text = summarize_scenario(intervention, baseline, LANG)
-            if ok:
-                st.session_state["ai_summary"] = text
-                st.session_state.pop("ai_summary_error", None)
-            else:
-                st.session_state.pop("ai_summary", None)
-                st.session_state["ai_summary_error"] = (
-                    t("ai_not_configured") if text == "AI_NOT_CONFIGURED"
-                    else t("ai_call_failed").format(err=text))
-        if st.session_state.get("ai_summary"):
-            st.markdown(st.session_state["ai_summary"])
-        if st.session_state.get("ai_summary_error"):
-            st.error(st.session_state["ai_summary_error"])
-            st.session_state.pop("ai_summary_error", None)
-        st.divider()
-
         # ---- 对话查询(意图解析 + 情景联动) ----
         st.markdown(f'<div class="section-title">{t("ai_chat_title")}</div>', unsafe_allow_html=True)
         st.caption(t("ai_chat_caption"))
@@ -708,3 +687,24 @@ with ai_tab:
                 st.session_state["ai_messages"].append(
                     {"role": "assistant", "content": t("ai_unrelated")})
                 st.rerun()
+
+        st.divider()
+        # ---- 一键情景摘要 ----
+        st.markdown(f'<div class="section-title">{t("ai_summary_title")}</div>', unsafe_allow_html=True)
+        st.caption(t("ai_summary_hint"))
+        if st.button(t("ai_summary_button"), key="ai_summary_btn", width="stretch"):
+            with st.spinner(t("ai_spinner")):
+                ok, text = summarize_scenario(intervention, baseline, LANG)
+            if ok:
+                st.session_state["ai_summary"] = text
+                st.session_state.pop("ai_summary_error", None)
+            else:
+                st.session_state.pop("ai_summary", None)
+                st.session_state["ai_summary_error"] = (
+                    t("ai_not_configured") if text == "AI_NOT_CONFIGURED"
+                    else t("ai_call_failed").format(err=text))
+        if st.session_state.get("ai_summary"):
+            st.markdown(st.session_state["ai_summary"])
+        if st.session_state.get("ai_summary_error"):
+            st.error(st.session_state["ai_summary_error"])
+            st.session_state.pop("ai_summary_error", None)
