@@ -71,13 +71,17 @@ div[data-testid="stMetric"]{background:white;border:1px solid #e1e8e3;padding:15
 [data-testid="stRadio"] label p{color:#2b4438}
 [data-testid="stCheckbox"] label p{color:#2b4438}
 [data-testid="stCaptionContainer"] p{color:#4c635a}
-/* 侧边栏文字清晰度:说明文字、下拉框选中值与下拉选项统一处理 */
+/* 侧边栏文字清晰度:控件标签(滑杆/下拉/多选)、说明文字、下拉选项统一处理 */
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] label p{color:#edf4ef !important}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{color:#a9c0b5 !important}
-[data-testid="stSidebar"] [data-baseweb="select"] *{color:#e8f0ec}
-[data-testid="stSelectbox"] [role="listbox"]{background:#fbfcfb}
-[data-testid="stSelectbox"] [role="option"]{color:#172d27}
+[data-testid="stSelectbox"] [role="listbox"]{background:#fbfcfb !important}
+[data-testid="stSelectbox"] [role="option"]{color:#172d27 !important}
 /* 页签与内容之间的留白 */
-.stTabs [data-baseweb="tab-panel"]{padding-top:16px}
+.stTabs [data-baseweb="tab-panel"]{padding-top:18px}
+/* KPI 卡等高:任意卡内容换行时四卡保持同一高度 */
+.metric{height:100%;box-sizing:border-box}
 
 /* 情景胶囊行 */
 .pill-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
