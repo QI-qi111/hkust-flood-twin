@@ -146,6 +146,15 @@ if not st.session_state.get("authed", False):
     render_login()
     st.stop()
 
+# AI 意图必须在这里(滑杆控件实例化之前)应用:Streamlit 禁止在控件创建后改写其状态
+pending_intent = st.session_state.pop("ai_pending_intent", None)
+if pending_intent:
+    changes = apply_intent(pending_intent)
+    st.session_state["ai_applied_note"] = (
+        t("ai_applied").format(changes=", ".join(changes)) if changes
+        else t("ai_call_failed").format(err="no valid parameters")
+    )
+
 EXPORT_FIELDS = [
     "Entrance_ID", "Building", "Level", "Catchment_Area_A", "Door_Width_B",
     "Delta_z", "Inlet_Open_Ratio", "Rainfall_i", "Runoff_C", "Water_Depth_h",
@@ -667,13 +676,9 @@ with ai_tab:
                 st.rerun()
             action = intent.get("action", "other")
             if action == "set_scenario":
-                changes = apply_intent(intent)
-                if changes:
-                    st.session_state["ai_applied_note"] = t("ai_applied").format(changes=", ".join(changes))
-                    st.session_state["ai_pending_question"] = intent.get("question") or user_input
-                else:
-                    st.session_state["ai_messages"].append(
-                        {"role": "assistant", "content": t("ai_call_failed").format(err="no valid parameters")})
+                # 参数不在本处写入:存起来,下一轮脚本开头(滑杆实例化之前)再应用
+                st.session_state["ai_pending_intent"] = intent
+                st.session_state["ai_pending_question"] = intent.get("question") or user_input
                 st.rerun()
             elif action == "ask_only":
                 with st.spinner(t("ai_spinner")):
