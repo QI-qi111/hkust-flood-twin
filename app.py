@@ -52,9 +52,9 @@ st.markdown("""
 .hero{background:#142a25;color:#f4f7f4;border-radius:16px;padding:26px 30px;margin:8px 0 22px;border:1px solid #29423a}
 .hero h1{font-size:30px;letter-spacing:-.04em;margin:4px 0 7px;color:#f4f7f4}.hero p{color:#a9c0b5;margin:0;font-size:14px}
 .metric{background:#fff;border:1px solid #e1e8e3;border-radius:13px;padding:18px 20px;min-height:110px}
-.metric-label{font:500 11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;color:#6b8178}
-.metric-value{font-size:30px;font-weight:700;letter-spacing:-.04em;color:#152b25;margin-top:7px}
-.metric-note{font-size:12px;color:#74887f;margin-top:1px}
+.metric-label{font:500 11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;color:#6b8178;min-height:30px;line-height:15px}
+.metric-value{font-size:30px;font-weight:700;letter-spacing:-.04em;color:#152b25;margin-top:7px;min-height:38px}
+.metric-note{font-size:12px;color:#74887f;margin-top:1px;min-height:30px;line-height:15px}
 .section-title{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#172d27;margin:4px 0 2px}
 .section-note{font-size:12px;color:#74887f;margin-bottom:12px}
 .panel{background:#fff;border:1px solid #e1e8e3;border-radius:13px;padding:18px 20px}
