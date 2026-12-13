@@ -112,21 +112,20 @@ def load_entrances(master=MASTER, catchment=CATCHMENT, slope=SLOPE):
         values = pd.to_numeric(doors[column], errors="coerce").astype(float)
         doors[column] = values.where(np.isfinite(values))
 
-    # Δz comes from the team's per-door field table (UG外门门槛高差_逐门表,
-    # tape-verified). The 14 elevated-walkway doors use assumed values from the
-    # member master, tagged dz_source="assumed".
+    # Δz 来源按最终版主表的 dz_source 标注:BIM(39 扇,经实地抽测验证)/
+    # BIM_est(14 扇架空连廊估算值)/空(待测)。
     measured = doors["Delta_z"].notna()
-    assumed = (
-        doors["dz_source"].astype("string").str.strip().str.casefold().eq("assumed").fillna(False)
+    bim_est = (
+        doors["dz_source"].astype("string").str.strip().str.casefold().eq("bim_est").fillna(False)
     )
     doors["Threshold_Status"] = np.select(
-        [assumed, measured],
-        ["Assumed (member master)", "Field measured"],
+        [bim_est, measured],
+        ["BIM estimate", "BIM-derived"],
         default="Pending measurement",
     )
     doors["Threshold_Source"] = np.select(
-        [assumed, measured],
-        ["Assumed · not field-checked", "Per-door field table"],
+        [bim_est, measured],
+        ["BIM estimate · not field-checked", "BIM door schedule"],
         default="Pending measurement",
     )
 

@@ -39,8 +39,8 @@ def entrance_markers(entrances, lang="en"):
         "High": tr(lang, "risk_high"), "Undetermined": tr(lang, "risk_undetermined"),
     })
     points["status_display"] = points["Threshold_Status"].map({
-        "Field measured": tr(lang, "thr_measured"),
-        "Assumed (member master)": tr(lang, "thr_assumed"),
+        "BIM-derived": tr(lang, "thr_measured"),
+        "BIM estimate": tr(lang, "thr_assumed"),
         "Pending measurement": tr(lang, "thr_pending"),
     })
     points["risk_color"] = points["Risk_Level"].map(RISK_COLORS)
