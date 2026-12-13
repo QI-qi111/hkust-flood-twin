@@ -46,7 +46,6 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
 .stApp{background:#f3f5f4;color:#142522;font-family:'DM Sans',sans-serif}
 [data-testid="stSidebar"]{background:#132522;color:#f2f5f2;border-right:1px solid #263c36}
-[data-testid="stSidebar"] *{color:#edf4ef}
 [data-testid="stSidebar"] .stButton button{background:#203a32;border-color:#47685d}
 [data-testid="stSidebar"] .stButton button:hover{background:#2a4c40;border-color:#8fb5a3}
 .block-container{padding-top:3.6rem;max-width:1500px}
