@@ -1,0 +1,99 @@
+# Generic Site Configuration Template
+# Copy this file to onboard any new campus, district, building complex, or city.
+# Relative paths resolve relative to base_dir (or project root when placed inside configs/).
+
+site:
+  site_id: my_new_site                 # Unique ASCII ID (used as output folder name: output/sites/<site_id>/)
+  site_name: "New Site Flood Analysis" # Human-readable title shown in UI / manifest
+  description: "Site-agnostic cross-scale BIM-GIS flood preprocessing config."
+
+dtm:
+  # Accepts a directory, explicit list of GeoTIFFs, or glob pattern(s)
+  paths:
+    - "data/raw_dtm/*.tif"
+  # Optional regex filters when paths points to a folder with multiple raster types
+  # include_regex: ".*_DTM\\.tif$"
+  # exclude_regex: "^(slope|flow)"
+  # Optional CRS if GeoTIFF lacks embedded CRS tags; if DTM is EPSG:4326, metric UTM is auto-selected!
+  # fallback_crs: "EPSG:4326"
+  # Optional explicit target metric CRS override (e.g., "EPSG:32650", "EPSG:3857")
+  # target_crs: "EPSG:32650"
+  nodata: -9999.0
+  # Optional floor to filter sea/void sentinels (set null to allow negative elevations below sea level)
+  min_valid_elev: null
+
+buildings:
+  path: "data/buildings.geojson"       # Supports .gpkg, .geojson, .shp (auto-reprojected to DTM metric CRS)
+  # layer: "buildings"                 # Required if GPKG has multiple layers
+  name_fields:
+    - "name:en"
+    - "name"
+    - "building_id"
+  # Optional map from entrance building_id -> footprint name for dashboard joining
+  building_name_map: {}
+  clip_to_dtm: true
+  stat_buffer_m: 2.0
+
+entrances:
+  path: "data/entrances.gpkg"          # Supports .gpkg, .geojson, .shp, or .csv with coordinates
+  # layer: "entrances"
+  # source_crs: "EPSG:4326"            # Needed for CSV or CRS-less vectors
+  # x_col: "lon"
+  # y_col: "lat"
+  id_col: "door_id"
+  # Map source file column names -> canonical schema
+  column_mapping:
+    door_id: door_id
+    building: building_id
+    level: level
+    width: width_b_m
+    height: height_m
+    sill_height: threshold_dz_m
+    location: location_desc
+  # Optional unit multipliers (e.g., convert mm -> m with 0.001)
+  unit_scales:
+    width_b_m: 1.0
+    threshold_dz_m: 1.0
+  # filter_col: "is_exterior"
+  # filter_values: ["yes", "true", "是", "1"]
+
+# Optional external BIM spreadsheet (Excel merged cells supported automatically)
+# bim_table:
+#   path: "data/bim_door_schedule.xlsx"
+#   sheet_name: "Door Schedule"
+#   header_row: 1                      # 0-based row index of column headers
+#   expand_merged_cells: true
+#   join_key_entrances: door_id
+#   join_key_bim: door_id
+#   filter_col: "是否外门"
+#   filter_values: ["是", "yes"]
+#   column_mapping:
+#     "标记": door_id
+#     "宽度": width_b_m
+#     "高度": height_m
+#     "底高度": threshold_dz_m
+#     "位置描述": location_desc
+#   unit_scales:
+#     width_b_m: 0.001
+#     height_m: 0.001
+#     threshold_dz_m: 0.001
+#   override_fields:
+#     - width_b_m
+#     - threshold_dz_m
+#     - location_desc
+
+hydrology:
+  min_slope: 0.005                     # Minimum slope tan(theta) to prevent 0-division in Manning formula
+  building_burn_height_m: 20.0         # Vertical wall extrusion burned into DTM before flow routing
+  breach_method: full                  # "full" (resolution-independent BreachDepressions) or "least_cost"
+  breach_dist_m: 100.0                 # Search radius (m) when breach_method="least_cost"; converted to cells via DTM resolution
+  flow_algorithm: fd8                  # "fd8" (multi-flow) or "d8" (single-flow)
+  entrance_buffer_radius_m: 2.0        # Circular buffer radius (m) for A_max and S_mean extraction
+  fallback_catchment_m2: 200.0
+  fallback_slope: 0.05
+
+export:
+  output_root: "output/sites"
+  export_overlays: true
+  overlay_max_dim: 1200
+  export_twin_compat_xlsx: true

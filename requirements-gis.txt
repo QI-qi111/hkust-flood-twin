@@ -1,0 +1,5 @@
+# Optional dependencies for running the local GIS hydrology preprocessing engine (src/gis_hydrology)
+geopandas>=0.14
+rasterstats>=0.19
+whitebox>=2.3
+scipy>=1.11

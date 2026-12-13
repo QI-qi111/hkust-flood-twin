@@ -1,0 +1,92 @@
+{
+  "metrics": {
+    "catchment_area_m2_vs_A_max": {
+      "n": 53,
+      "pearson_r": 0.99993,
+      "mae": 171.6389,
+      "median_rel_diff_pct": 4.34,
+      "computed_max": 94743.04,
+      "reference_max": 93547.44
+    },
+    "slope_mean_vs_S_mean": {
+      "n": 53,
+      "pearson_r": 1.0,
+      "mae": 0.0001,
+      "median_rel_diff_pct": 0.0,
+      "computed_max": 0.5633,
+      "reference_max": 0.5633
+    }
+  },
+  "top10_catchment_doors": [
+    {
+      "door_id": "H4-067",
+      "catchment_area_m2": 94743.04,
+      "A_max": 93459.22,
+      "S_mean": 0.06811,
+      "slope_mean": 0.06793
+    },
+    {
+      "door_id": "H4-036",
+      "catchment_area_m2": 94356.34,
+      "A_max": 93478.29,
+      "S_mean": 0.07481,
+      "slope_mean": 0.07481
+    },
+    {
+      "door_id": "H4-035",
+      "catchment_area_m2": 93302.14,
+      "A_max": 93547.44,
+      "S_mean": 0.03825,
+      "slope_mean": 0.03825
+    },
+    {
+      "door_id": "H9-1710",
+      "catchment_area_m2": 19861.67,
+      "A_max": 19567.88,
+      "S_mean": 0.21095,
+      "slope_mean": 0.21095
+    },
+    {
+      "door_id": "H9-1704",
+      "catchment_area_m2": 19647.73,
+      "A_max": 19348.53,
+      "S_mean": 0.56328,
+      "slope_mean": 0.56328
+    },
+    {
+      "door_id": "H9-1699",
+      "catchment_area_m2": 19634.0,
+      "A_max": 19335.8,
+      "S_mean": 0.54439,
+      "slope_mean": 0.54439
+    },
+    {
+      "door_id": "H9-1702",
+      "catchment_area_m2": 19628.43,
+      "A_max": 19333.23,
+      "S_mean": 0.53672,
+      "slope_mean": 0.53672
+    },
+    {
+      "door_id": "H9-1701",
+      "catchment_area_m2": 19551.98,
+      "A_max": 19258.47,
+      "S_mean": 0.51445,
+      "slope_mean": 0.51445
+    },
+    {
+      "door_id": "H9-1700",
+      "catchment_area_m2": 19401.38,
+      "A_max": 19093.57,
+      "S_mean": 0.48937,
+      "slope_mean": 0.48937
+    },
+    {
+      "door_id": "H8-014",
+      "catchment_area_m2": 16137.35,
+      "A_max": 15471.78,
+      "S_mean": 0.30422,
+      "slope_mean": 0.30422
+    }
+  ]
+}

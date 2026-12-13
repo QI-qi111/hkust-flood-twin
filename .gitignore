@@ -1,8 +1,9 @@
 # 本地环境与备份
 .venv/
 __pycache__/
+**/__pycache__/
 *.pyc
-.streamlit/secrets.toml
+.streamlit/
 data/*.zip
 data/revit/
 data/revit.zip
@@ -33,3 +34,8 @@ data/DTM_2020_TIFF/DTM_2020_TIFF/b1000*
 data/DTM_2020_TIFF/DTM_2020_TIFF/*.qmd
 data/DTM_2020_TIFF/DTM_2020_TIFF/*.tfw
 data/DTM_2020_TIFF/DTM_2020_TIFF/*.aux.xml
+
+# 本地生成的 GIS 场地包大文件（保留轻量化 manifest/geojson/csv/overlays 即可推上云端）
+sites/_uploads/
+sites/*/rasters/
+sites/*/source_config.yaml
