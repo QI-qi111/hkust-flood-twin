@@ -71,15 +71,22 @@ div[data-testid="stMetric"]{background:white;border:1px solid #e1e8e3;padding:15
 [data-testid="stRadio"] label p{color:#2b4438}
 [data-testid="stCheckbox"] label p{color:#2b4438}
 [data-testid="stCaptionContainer"] p{color:#4c635a}
-/* 侧边栏文字清晰度:控件标签(滑杆/下拉/多选)、说明文字、下拉选项统一处理 */
+/* 侧边栏文字清晰度:控件标签(滑杆/下拉/多选)、说明文字统一浅色 */
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
 [data-testid="stSidebar"] label,
 [data-testid="stSidebar"] label p{color:#edf4ef !important}
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{color:#a9c0b5 !important}
-[data-testid="stSelectbox"] [role="listbox"]{background:#fbfcfb !important}
-[data-testid="stSelectbox"] [role="option"]{color:#172d27 !important}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+[data-testid="stSidebar"] .stCaption,
+[data-testid="stSidebar"] .stCaption p{color:#b7ccbe !important}
+/* 下拉弹出列表:强制白底深字(弹出层在侧边栏内部,会继承浅色文字造成白底白字) */
+[data-baseweb="popover"],
+[data-baseweb="popover"] *,
+[data-testid="stSelectboxVirtualDropdown"],
+[data-testid="stSelectboxVirtualDropdown"] *{color:#172d27 !important;background:#ffffff !important}
 /* 页签与内容之间的留白 */
 .stTabs [data-baseweb="tab-panel"]{padding-top:18px}
+/* KPI 卡那一行与页签行之间的空隙 */
+.stTabs{margin-top:18px}
 /* KPI 卡等高:任意卡内容换行时四卡保持同一高度 */
 .metric{height:100%;box-sizing:border-box}
 
